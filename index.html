@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Guest webpage v2.2 -->
+<!-- Guest webpage v2.3 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -53,8 +53,8 @@ body{isolation:isolate}.scene{z-index:-1}#twinkle{position:absolute;inset:0;over
 <h1>WHITE ELEPHANT<br>2026</h1>
 <p>Only winners can see the White Elephant.</p>
 <form id="checker">
-<label for="number">Enter your number (1–54)</label>
-<input id="number" type="number" min="1" max="54" step="1" inputmode="numeric" required autocomplete="off">
+<label for="number">Enter your number</label>
+<input id="number" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false">
 <button type="submit">CHECK MY NUMBER</button>
 </form>
 <div id="result" role="status" aria-live="polite"></div>
@@ -75,11 +75,9 @@ form.addEventListener('submit',e=>{
   const raw=document.getElementById('number').value.trim(),n=Number(raw);
   result.replaceChildren();
   const msg=document.createElement('strong');
-  if(!/^\d+$/.test(raw)||!Number.isInteger(n)||n<1||n>54){
-    msg.className='error';msg.textContent='Enter a number from 1 to 54.';
-  }else if(!Array.isArray(window.WINNING_NUMBERS)||window.WINNING_NUMBERS.length!==3||new Set(window.WINNING_NUMBERS).size!==3||window.WINNING_NUMBERS.some(x=>!Number.isInteger(x)||x<1||x>54)){
+  if(!Array.isArray(window.WINNING_NUMBERS)||window.WINNING_NUMBERS.length!==3||new Set(window.WINNING_NUMBERS).size!==3||window.WINNING_NUMBERS.some(x=>!Number.isInteger(x)||x<1||x>54)){
     msg.className='error';msg.textContent='Results are not ready yet.';
-  }else if(window.WINNING_NUMBERS.includes(n)){
+  }else if(/^\d+$/.test(raw)&&Number.isSafeInteger(n)&&window.WINNING_NUMBERS.includes(n)){
     showResult('win',n);return;
   }else{
     showResult('lose');return;
