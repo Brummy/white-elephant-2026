@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Guest webpage v2.2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,6 +20,8 @@ main{width:min(90vw,420px);margin:24px auto;padding:clamp(22px,5vw,32px) clamp(2
 h1{font-size:clamp(27px,7vw,40px);line-height:1.07;margin:12px 0;color:#fff1c4;text-shadow:0 2px 12px #0008;letter-spacing:.025em}
 p{margin:12px 0;color:#f4f7f4;line-height:1.45}
 label{display:block;font-weight:750;margin:23px 0 11px}
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input{display:block;width:170px;max-width:100%;margin:auto;text-align:center;font-size:38px;font-weight:800;border:3px solid #f3d88f;border-radius:13px;padding:10px;background:#fff;color:#133333;color-scheme:light}
 button{display:block;width:100%;margin-top:20px;padding:17px 10px;border:0;border-radius:13px;background:#f5d68b;color:#173832;font-size:19px;font-weight:850;cursor:pointer;touch-action:manipulation}
 button:hover{background:#ffe6a8}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
@@ -33,20 +36,22 @@ button:hover{background:#ffe6a8}button:focus-visible,input:focus-visible{outline
 
 body{isolation:isolate}.scene{z-index:-1}#twinkle{position:absolute;inset:0;overflow:hidden}.bulb{position:absolute;display:block;transform:translate(-50%,-50%);border-radius:50%;opacity:0;pointer-events:none}
 .scene img{object-position:center!important}body[data-state="win"] .scene::after{display:none}body[data-state="win"] #twinkle{display:none}body[data-state="lose"] .scene{display:none}
-[hidden]{display:none!important}#winner{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:clamp(60px,17vw,140px);font-weight:900;color:#ffe69c;text-shadow:0 0 12px #ffca42,0 3px 10px #000;animation:winnerPulse 1s ease-in-out infinite}
+[hidden]{display:none!important}#winner{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:clamp(60px,17vw,140px);font-weight:900;color:#ffe69c;text-shadow:0 0 12px #ffca42,0 3px 10px #000;}
+#winner-message{animation:winnerPulse 1s ease-in-out infinite;line-height:1.05}
+#winner-number{display:block;color:#fff;font-size:clamp(48px,12vw,100px);line-height:1.05;margin-top:4px;text-shadow:0 3px 10px #000,0 0 12px #000}
 @keyframes winnerPulse{0%,100%{opacity:1}50%{opacity:.25}}
 #loser{position:fixed;inset:0;background:#102a2a;display:grid;place-items:center}#loser img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
-@media(prefers-reduced-motion:reduce){#winner{animation:none}.scene img{visibility:visible}#twinkle{display:none}}
+@media(prefers-reduced-motion:reduce){#winner-message{animation:none}.scene img{visibility:visible}#twinkle{display:none}}
 </style>
 </head>
 <body data-state="entry">
 <div class="scene" aria-hidden="true"><img id="forest" src="sparkling-forest.png" alt=""><div id="twinkle"></div></div>
-<div id="winner" role="status" hidden>Winner!</div>
+<div id="winner" role="status" hidden><div id="winner-message">Winner!</div><span id="winner-number"></span></div>
 <div id="loser" role="status" hidden><img src="coal-stocking.png" alt="Loser! A Christmas stocking filled with coal."></div>
 <main>
 <div class="kicker" aria-hidden="true">🎄</div>
 <h1>WHITE ELEPHANT<br>2026</h1>
-<p>Three lucky numbers.<br>Is yours one of them?</p>
+<p>Only winners can see the White Elephant.</p>
 <form id="checker">
 <label for="number">Enter your number (1–54)</label>
 <input id="number" type="number" min="1" max="54" step="1" inputmode="numeric" required autocomplete="off">
@@ -57,10 +62,10 @@ body{isolation:isolate}.scene{z-index:-1}#twinkle{position:absolute;inset:0;over
 </main>
 <script src="winners.js"></script>
 <script>
-function showResult(state){
+function showResult(state,n){
  document.activeElement?.blur();document.body.dataset.state=state;
  document.querySelector('main').hidden=true;
- if(state==='win'){document.getElementById('forest').src='elephant-forest.gif';document.getElementById('winner').hidden=false;}
+ if(state==='win'){document.getElementById('forest').src='elephant-forest.gif';document.getElementById('winner-number').textContent=String(n);document.getElementById('winner').hidden=false;}
  else{document.getElementById('loser').hidden=false;}
 }
 const form=document.getElementById('checker');
@@ -75,7 +80,7 @@ form.addEventListener('submit',e=>{
   }else if(!Array.isArray(window.WINNING_NUMBERS)||window.WINNING_NUMBERS.length!==3||new Set(window.WINNING_NUMBERS).size!==3||window.WINNING_NUMBERS.some(x=>!Number.isInteger(x)||x<1||x>54)){
     msg.className='error';msg.textContent='Results are not ready yet.';
   }else if(window.WINNING_NUMBERS.includes(n)){
-    showResult('win');return;
+    showResult('win',n);return;
   }else{
     showResult('lose');return;
   }
