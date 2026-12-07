@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Texas A&amp;M Innovation | White Elephant 2026 ✦ Conference Display</title>
+<style>
+:root{color-scheme:dark;--gold:#ffe9aa;--banner-h:clamp(90px,13vh,150px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#0a1c24;color:white}
+.banner{position:absolute;z-index:3;top:0;left:0;right:0;height:var(--banner-h);display:flex;align-items:center;overflow:hidden;background:rgb(80,0,0);border-bottom:3px solid #d9b978;box-shadow:0 5px 20px #0008}
+.track{display:flex;width:max-content;white-space:nowrap;animation:roll 29.090909s linear infinite;will-change:transform}
+.track span{display:inline-block;padding:0 3.2rem;font-size:clamp(36px,4.3vw,72px);font-weight:900;letter-spacing:.015em;color:#fff}
+@keyframes roll{to{transform:translateX(-50%)}}
+main{position:absolute;top:var(--banner-h);bottom:0;left:0;right:0;background:#102530 url('sparkling-forest.png') center center / cover no-repeat;display:flex;align-items:center;justify-content:flex-start;padding:2.5vh 2vw}
+#twinkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,17px);width:clamp(450px,46vw,800px);max-width:96vw;max-height:96%;padding:clamp(12px,2vh,26px) clamp(12px,1.5vw,26px);border:2px solid rgba(255,255,255,.55);border-radius:22px;background:rgba(5,17,22,.82);box-shadow:0 14px 45px #000a;text-align:center;backdrop-filter:blur(4px)}
+.kicker{font-size:clamp(18px,1.7vw,29px);font-weight:800;letter-spacing:.025em;text-shadow:0 2px 7px #000}
+.sub{font-size:clamp(18px,1.85vw,32px);font-weight:900;color:white;line-height:1.15}
+.media{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(10px,1.2vw,22px);width:100%}
+.qr{display:block;width:100%;max-height:38vh;aspect-ratio:1;object-fit:contain;background:white;padding:clamp(7px,.65vw,12px);border-radius:12px;box-shadow:0 7px 24px #0009}
+.award{display:block;width:100%;aspect-ratio:640/394;object-fit:contain;border:2px solid #ffffff70;border-radius:12px;box-shadow:0 7px 24px #0009}
+.url{font-size:clamp(25px,2.55vw,46px);font-weight:900;color:var(--gold);overflow-wrap:anywhere;text-shadow:0 2px 10px #000}
+.footer{font-size:clamp(13px,1.15vw,20px);font-weight:600}
+@media(max-height:700px){.panel{gap:6px;padding:10px 16px}.qr{max-height:31vh}.kicker{font-size:19px}.sub{font-size:21px}.url{font-size:28px}}
+@media(max-width:650px){main{padding:10px;align-items:center}.panel{width:95vw;gap:9px}.media{gap:8px}.qr{max-height:30vh}.kicker{font-size:17px}.sub{font-size:17px}.url{font-size:24px}.footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.track span:nth-child(2){display:none}}
+
+[hidden]{display:none!important}
+#gate{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#0006}
+#gate form{background:#101c22ee;border:1px solid #fff8;border-radius:18px;padding:28px;width:min(420px,90vw);text-align:center;box-shadow:0 12px 40px #0008}
+#gate input,#gate button{font:inherit;padding:12px;border-radius:8px;margin:8px 0;width:100%}
+#gate button{background:#500000;color:white;border:1px solid #fff8;cursor:pointer}
+#gate p{color:#ffd0d0;min-height:1.2em}
+#game-panel.reveal{animation:reveal 2s ease both}@keyframes reveal{from{opacity:0}to{opacity:1}}
+.bulb{position:absolute;display:block;transform:translate(-50%,-50%);border-radius:50%;opacity:0;pointer-events:none} #twinkle{overflow:hidden}
+</style>
+</head>
+<body>
+<header class="banner" aria-label="Texas A&amp;M Innovation ✦ You can't see the White Elephant for the trees ✦ White Elephant Gift Exchange 2026">
+<div class="track" aria-hidden="true">
+<span>Texas A&amp;M Innovation &nbsp;✦&nbsp; “You can't see the White Elephant for the trees” &nbsp;✦&nbsp; White Elephant Gift Exchange 2026 &nbsp; ✦ &nbsp;</span>
+<span>Texas A&amp;M Innovation &nbsp;✦&nbsp; “You can't see the White Elephant for the trees” &nbsp;✦&nbsp; White Elephant Gift Exchange 2026 &nbsp; ✦ &nbsp;</span>
+</div>
+</header>
+<main><div id="twinkle" aria-hidden="true"></div><section class="panel" id="game-panel" hidden>
+<div class="kicker">🐘 WHITE ELEPHANT 2026</div>
+<div class="sub">Scan to see if you've won a major award</div>
+<div class="media">
+<img class="qr" src="White_Elephant_2026_QR.png" alt="QR code linking to the White Elephant 2026 guest number checker">
+<img class="award" src="Major award.gif" alt="Animated major award scene">
+</div>
+<div class="url">tinyurl.com/tiwe2026</div>
+<div class="footer">Enter your number • Discover your fate!</div>
+</section><div id="gate"><form id="unlock"><h2>White Elephant 2026</h2><label for="password">Enter game password</label><input id="password" type="password" required autocomplete="off" autofocus><button type="submit">Open game display</button><p id="error" role="alert"></p></form></div></main>
+<script>
+// v1.7: independent CSS light layers; no canvas clearing or pixel blending.
+const layer=document.getElementById('twinkle');
+const points=[[43,74],[62,80],[37,91],[91,142],[105,151],[82,212],[47,276],[91,284],[127,251],[169,61],[179,78],[188,99],[154,113],[216,131],[247,126],[234,165],[260,190],[275,174],[302,159],[313,139],[338,117],[367,106],[393,150],[418,126],[438,118],[474,85],[515,86],[519,128],[499,175],[526,183],[473,198],[451,231],[410,219],[390,245],[352,246],[310,240],[269,225],[223,209],[199,253],[167,273],[452,51]];
+const rand=(a,b)=>a+Math.random()*(b-a);
+const colors=['255,240,190'];
+const lights=points.map(([x,y])=>{const el=document.createElement('span');el.className='bulb';layer.appendChild(el);return {x,y,el};});
+function resize(){const w=layer.clientWidth,h=layer.clientHeight,s=Math.max(w/553,h/309),ox=(w-553*s)/2,oy=(h-309*s)/2;for(const {x,y,el} of lights){el.style.left=`${ox+x*s}px`;el.style.top=`${oy+y*s}px`;el.style.width=el.style.height=`${12*s}px`;}}
+function pulse(el){const rgb=colors[Math.floor(Math.random()*colors.length)];el.style.background=`radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(${rgb},.95) 12%, rgba(${rgb},.65) 30%, rgba(${rgb},.18) 60%, rgba(${rgb},0) 100%)`;const up=rand(1500,2500),down=rand(1500,2500);const a=el.animate([{opacity:0,offset:0,easing:'ease-in-out'},{opacity:1,offset:up/(up+down),easing:'ease-in-out'},{opacity:0,offset:1}],{duration:up+down});a.onfinish=()=>setTimeout(()=>pulse(el),rand(150,1400));}
+addEventListener('resize',resize);resize();for(const {el} of lights)setTimeout(()=>pulse(el),rand(0,3500));
+</script><script>
+document.getElementById('unlock').addEventListener('submit',function(e){e.preventDefault();const input=document.getElementById('password');if(input.value==='HoHoHo'){input.value='';document.getElementById('gate').hidden=true;const panel=document.getElementById('game-panel');panel.hidden=false;panel.classList.add('reveal');}else{document.getElementById('error').textContent='Incorrect password. Please try again.';input.select();}});
+</script></body></html>
