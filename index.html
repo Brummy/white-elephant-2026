@@ -75,7 +75,7 @@ form.addEventListener('submit',e=>{
   const raw=document.getElementById('number').value.trim(),n=Number(raw);
   result.replaceChildren();
   const msg=document.createElement('strong');
-  if(!Array.isArray(window.WINNING_NUMBERS)||window.WINNING_NUMBERS.length!==3||new Set(window.WINNING_NUMBERS).size!==3||window.WINNING_NUMBERS.some(x=>!Number.isInteger(x)||x<1||x>54)){
+  if(!Array.isArray(window.WINNING_NUMBERS)||window.WINNING_NUMBERS.length===0||new Set(window.WINNING_NUMBERS).size!==window.WINNING_NUMBERS.length||window.WINNING_NUMBERS.some(x=>!Number.isInteger(x)||x<1||x>54)){
     msg.className='error';msg.textContent='Results are not ready yet.';
   }else if(/^\d+$/.test(raw)&&Number.isSafeInteger(n)&&window.WINNING_NUMBERS.includes(n)){
     showResult('win',n);return;
